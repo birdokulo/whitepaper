@@ -208,8 +208,8 @@ anyone to implement; where it should be maintained once others use it is **OPEN*
 - Commission Implementing Regulation (EU) 2023/138, OJ L 19, 20.1.2023, p. 43; Articles 3–5, 7 and Annex 1.
   <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0138> (read 2026-12-14).
 - birdokulo, "Official addresses in Europe" and the German sources, with every publisher's page:
-  <https://birdokulo.github.io/birdokulo/sources.html> (survey of 2026-12-14).
-- birdokulo specification § 8 (measurements): <https://birdokulo.github.io/birdokulo/spec.html>.
+  <https://birdokulo.dev/sources.html> (survey of 2026-12-14).
+- birdokulo specification § 8 (measurements): <https://birdokulo.dev/spec.html>.
 
 ---
 
