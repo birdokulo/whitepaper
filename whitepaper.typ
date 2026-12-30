@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "04c9b42",
+  rev: "960d1f8",
 )
 
 #emph[This paper says why birdokulo exists and what it wants to become. What it can do today is in the
@@ -25,9 +25,10 @@ It looks solved. Type an address into a phone and a pin drops. But look at who d
 address that is looked up is sent to somebody. The addresses a care service looks up are the homes of its patients. Those
 of a law firm are its clients. A single address says little; a day\'s list says a great deal.
 
-And the answer comes on conditions. Google\'s rules for its geocoder, for example, allow the coordinates it returns to be
-kept for up to 30 days, after which they have to be deleted \[1\]. A municipality that asks such a service where its own
-houses stand may not write down the answer for good.
+And the answer comes on conditions. Google\'s terms for its geocoder, for example, allow the coordinates to be kept for
+30 days. For longer they may be kept only for the one user they were looked up for, and must not be shared with others
+\[1\]. A municipality that asks such a service where its own houses stand may not make a list of the answers for
+everyone.
 
 That is the odd part. #strong[The best answer already exists, and the public has paid for it.] Houses do not number themselves.
 An authority assigns each number, surveys the building and keeps a register. Nobody knows better where number 7 is.
@@ -236,8 +237,8 @@ alias.
 <sources>
 Web pages retrieved on 2026-12-30 unless noted otherwise.
 
-\[1\] Google, #emph[Policies and attributions for the Geocoding API];.
-#link("https://developers.google.com/maps/documentation/geocoding/policies")
+\[1\] Google Maps Platform, #emph[EEA Service Specific Terms];, section 6.2 (Geocoding API, caching).
+#link("https://cloud.google.com/terms/maps-platform/eea/maps-service-terms")
 
 \[2\] Anton Tantner, #emph[Addressing the Houses: The Introduction of House Numbering in Europe];, Histoire & mesure XXIV-2, 2009.
 #link("https://journals.openedition.org/histoiremesure/3942?lang=en")
