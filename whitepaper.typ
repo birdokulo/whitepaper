@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "960d1f8",
+  rev: "60a1669",
 )
 
 #emph[This paper says why birdokulo exists and what it wants to become. What it can do today is in the
@@ -42,9 +42,9 @@ telling a stranger.
 <2-how-it-came-to-this>
 House numbers were never made for visitors. The historian Anton Tantner has shown that they came up in the eighteenth
 century so that the state could reach into the house: to recruit and to billet soldiers, to levy taxes, to police.
-Finding one\'s way was rarely given as a reason. In the Habsburg lands a decree of 8 March 1770 had numbers painted above
-the doors, in the order in which the commission walked by, as part of a census that prepared a new way of
-recruiting \[2\].
+That numbers help people find their way is an argument the officials do not seem to have used at all. In the Habsburg
+lands a decree of 8 March 1770 had numbers painted above the doors, in the order in which the commission walked by, as
+part of a census that prepared a new way of recruiting \[2\].
 
 From this instrument of control grew something everybody needs. But it stayed what it was at the beginning: a matter of
 authorities, each with its own register.
@@ -57,13 +57,13 @@ direct benefit for the years 2005 to 2009 at 62 million euros, against costs of 
 #strong[Volunteers] did not wait for their governments. OpenStreetMap collects addresses by hand, all over the world, and
 OpenAddresses keeps a list of official sources with a description of how to read each one \[4\].
 
-#strong[The European Union] went by way of the law, in three steps. INSPIRE, a directive of 2007, named addresses, cadastral
-parcels and buildings among the themes for which the Member States are to offer common services \[5\]. The Open Data
-Directive of 2019 let the Commission name datasets of high value that must be free of charge, machine-readable and
-available through interfaces and, where relevant, as a bulk download \[6\]. And the implementing regulation of 2023 did
-name them: addresses with their house number, street, postcode and coordinates, and buildings with their footprint, number
-of floors and use, under the licence CC BY 4.0 or a freer one, \"in their most up-to-date version\" \[7\]. It has
-applied since 9 June 2024.
+#strong[The European Union] went by way of the law, in three steps. INSPIRE, a directive of 2007, named addresses,
+cadastral parcels and buildings among the themes for which the Member States are to offer common services \[5\]. The
+Open Data Directive of 2019 let the Commission name datasets of high value that must be free of charge,
+machine-readable and available through interfaces and, where relevant, as a bulk download \[6\]. And the implementing
+regulation of 2023 did name them: addresses with their house number, street, postcode and coordinates, and buildings
+with their footprint, number of floors and use, under the licence CC BY 4.0 or a freer one, through an interface and
+as a bulk download, \"in their most up-to-date version\" \[7\]. It has applied since 9 June 2024.
 
 On paper, then, every house number of the Union is open data. We went to see.
 
