@@ -137,11 +137,15 @@ a file, nor a programmer for the forty-first converter.
 
 That takes two halves, and birdokulo is meant to join them.
 
-The first half is **a common form for the data**. Not a new standard that replaces the old: INSPIRE's specifications are
-complete, and complex accordingly. Nor a central database in Brussels. We propose one more output of what each country has
-already: a small, plain file with the few fields the regulation asks for, at an address that does not change, with its date,
-its licence and its checksum beside it. Each country keeps its register, its systems and its responsibility. Europe then is
-a list of files, not a project.
+The first half is **a common form for the data**. Not a new standard that replaces the old: INSPIRE's specifications
+are complete, and complex accordingly. Nor a central database in Brussels. We propose one more output of what each
+country has already: a small, plain file with the few fields the regulation asks for, at an address that does not
+change, with its date, its licence and its checksum beside it. It lists houses, not people: no names, no residents, no
+owners. Each country keeps its register, its systems and its responsibility. Europe then is a list of files, not a
+project.
+
+Nobody has to wait for that. As long as a country publishes only its own format, a free converter can turn it into the
+common form. Each converter is a proof that the step is small, and each one is meant to become unnecessary.
 
 The second half is **a tool that proves it**: a free geocoder with a map of its own, which reads the official data and
 OpenStreetMap and runs wherever its users want it. Six principles guide it:
