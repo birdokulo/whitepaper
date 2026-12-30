@@ -4,11 +4,11 @@
 #show: birdokulo.with(
   title: "Open official geodata for Europe",
   subtitle: [Every address, street and building -- free, in one format, easy to build on],
-  version: "0.2",
+  version: "0.3",
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "48f07a4",
+  rev: "4d8f7b0",
 )
 
 #emph[This paper says why birdokulo exists and what it wants to become. What it can do today is in the
@@ -147,7 +147,7 @@ That takes two halves, and birdokulo is meant to join them.
 The first half is #strong[a common form for the data];. Not a new standard that replaces the old: INSPIRE\'s specifications
 are complete, and complex accordingly. Nor a central database in Brussels. We propose one more output of what each
 country has already: a small, plain file with the few fields the regulation asks for, at an address that does not
-change, with its date, its licence and its checksum beside it. It lists houses, not people: no names, no residents, no
+change, with its date, its licence and its checksum beside it. It lists places, not people: no names, no residents, no
 owners. Each country keeps its register, its systems and its responsibility. Europe then is a list of files, not a
 project.
 
@@ -240,9 +240,12 @@ okulo  (Esperanto: eye)
 birdokulo – a bird's eye
 ```
 
-#emph[birdokulo] is Esperanto: #emph[birdo] (bird) and #emph[okulo] (eye) \[15\] -- a bird\'s eye, the view from above that sees every street
-and every house. Say #emph[bir-do-KU-lo];. On the command line it is `birdokulo`, with `birdo` -- Esperanto for bird -- as a short
-alias.
+#emph[birdokulo] is Esperanto: #emph[birdo] (bird) and #emph[okulo] (eye) \[15\] -- a bird\'s eye, the view from above that sees every
+street and every house. Say #emph[bir-do-KU-lo];. On the command line it is `birdokulo`, with `birdo` -- Esperanto for bird --
+as a short alias.
+
+The mark is the eye of a golden eagle, drawn like a measuring instrument: the iris is a scale, and a crosshair runs
+through the pupil. It is the eye that finds the place.
 
 == Sources
 <sources>
