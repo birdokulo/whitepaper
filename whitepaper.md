@@ -187,7 +187,8 @@ is most of all along the borders that the registers end.
 A care service plans its rounds on a computer in its own office. No one outside learns who is being cared for.
 
 A small company in Riga or Porto has an idea that needs addresses and starts the same afternoon, with the same data as
-the largest in the world. The Open Data Directive was made for companies like this one.
+the largest in the world. The Open Data Directive had companies like this one in mind: it calls charges for public
+data an important barrier for start-ups and small firms [6].
 
 A municipality notices that a new street is missing on the maps, because its register and the volunteers' map are laid side
 by side every night. The volunteers get a hint, the authority another one, and both get better.
