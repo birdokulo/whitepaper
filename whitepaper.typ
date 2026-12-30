@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "60a1669",
+  rev: "a39fd60",
 )
 
 #emph[This paper says why birdokulo exists and what it wants to become. What it can do today is in the
@@ -84,7 +84,7 @@ a developer would: without an account, without accepting terms by hand, with a p
     [Open, but through a service that hands the data out page by page or on request], [Finland, Iceland, the Faroe Islands],
     [Open, but with coordinates only where the municipality entered them], [Italy (18.4 of 27.5 million, 67 %, March 2026)],
     [Free, but behind an account, an application or terms to be accepted], [Denmark, Sweden, Slovenia, Estonia (web application, or a server restricted abroad)],
-    [Under a licence of its own that forbids passing the raw data on], [Spain\'s cadastre (beside it there is CartoCiudad under CC BY 4.0)],
+    [Open, but in one file per province], [Spain (CartoCiudad, 52 provinces; the cadastre beside it has a licence of its own that forbids passing the raw data on)],
     [File or register found, licence unclear], [Lithuania, Serbia],
     [Feed under maintenance when we looked], [Portugal],
     [No open national dataset found], [Hungary, Romania, Bulgaria, Greece, Cyprus, Malta; outside the Union Albania, Bosnia and Herzegovina, Montenegro, North Macedonia, Kosovo, Moldova],
@@ -94,9 +94,9 @@ a developer would: without an account, without accepting terms by hand, with a p
   , kind: table
   )
 
-Germany shows the whole of Europe within one country. Fifteen of its sixteen states publish house coordinates
-openly, each in its own variant of a national format and on its own portal; Bavaria sells them. The product that covers all
-states is not open data. One state switched its downloads off for almost four weeks at the end of 2026.
+Germany shows the whole of Europe within one country. Fifteen of its sixteen states publish house coordinates openly,
+each in its own variant of a national format and on its own portal; Bavaria sells them. The product that covers all
+states is not open data. One state switched its downloads off for more than three weeks at the end of 2026.
 
 \"Not found\" means that we did not find it, not that it does not exist. But if someone who searches for days does not
 find it, neither will a small company in an afternoon.
