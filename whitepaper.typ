@@ -4,61 +4,74 @@
 #show: birdokulo.with(
   title: "Open official geodata for Europe",
   subtitle: [Every address, street and building -- free, in one format, easy to build on],
-  version: "0.1",
+  version: "0.2",
   date: none,
   status: "Draft",
-  stand: "2026-12-16",
-  rev: "8599141",
+  stand: "2026-12-30",
+  rev: "04f1c04",
 )
 
-== 1. Summary
-<1-summary>
-Europe has decided that its official geodata should be open. INSPIRE has asked for common formats since 2007; since
-9 June 2024 the Implementing Regulation (EU) 2023/138 obliges every Member State to publish its addresses, buildings,
-cadastral parcels and administrative units free of charge, under CC BY 4.0 or a freer licence, through APIs and as
-a bulk download.
+#emph[This paper says why birdokulo exists and what it wants to become. What it can do today is in the
+#link("https://github.com/birdokulo/birdokulo")[main repository];.]
 
-In practice, a developer who wants to find an address anywhere in Europe still meets dozens of different answers. We tried
-it in December 2026 for every country from Portugal to Ukraine: some publish one clean file a day, some ask for an
-account and a written application, some offer a JavaScript client and no file at all, and some publish nothing. Every
-country has its own format, coordinate system, field names and licence text. Nobody can build on that without
-writing a converter per country -- so most applications use OpenStreetMap or a commercial service from outside the
-Union, and the official data, paid for by the public, goes unused.
+== 1. The problem
+<1-the-problem>
+Somebody calls an ambulance and names a street and a number. A nurse plans the visits of the day. A parcel, a pizza, a
+polling card, a fibre cable, the question whether the new flat lies in the catchment area of the school: behind each of
+them stands the same small task. Words that a person says have to become a place on the map. The trade calls it
+#emph[geocoding];.
 
-This paper describes where that could lead instead: #strong[every official address, street and building in Europe -- free,
-in one simple delivery format, behind one simple protocol, and easy to build into one\'s own applications] -- while
-each country keeps its data, its systems and its responsibility. It proposes the delivery profile, shows with
-birdokulo -- a free geocoder with its own map engine -- that the idea works, and names the steps to get there.
+It looks solved. Type an address into a phone and a pin drops. But look at who drops the pin, and what they learn. Every
+address that is looked up is sent to somebody. The addresses a care service looks up are the homes of its patients. Those
+of a law firm are its clients. A single address says little; a day\'s list says a great deal.
 
-== 2. Where Europe stands
-<2-where-europe-stands>
-=== The law
-<the-law>
-- #strong[INSPIRE] (Directive 2007/2/EC) defines addresses, buildings and cadastral parcels as spatial data themes and
-  asks for network services to find, view and download them.
-- The #strong[Open Data Directive] (Directive (EU) 2019/1024) makes public data re-usable. Its Article 14(1) lets the
-  Commission list #emph[high-value datasets] that are \"available free of charge\", \"machine readable\", \"provided via APIs\"
-  and \"provided as a bulk download, where relevant\". It \"builds on the existing access regimes in the Member States
-  and does not change the national rules for access to documents\" (recitals).
-- #strong[Implementing Regulation (EU) 2023/138] lists them. It was published on 20 January 2023, entered into force on
-  the twentieth day after and applies \"from 16 months after entry into force\" (its final article) -- 9 June 2024. Its geospatial
-  category includes #emph[Addresses] and #emph[Buildings] as INSPIRE defines them. The key attributes of an address are a unique
-  identifier, a geometry, the address locator (house number), the thoroughfare name, the administrative units, the
-  postal descriptor (postcode) and the date of the last update; of a building a unique identifier, the footprint, the
-  number of floors and the type of use. They are to be published under \"the Creative Commons BY 4.0 licence or any
-  equivalent or less restrictive open licence\", in an open machine-readable format, \"through application programming
-  interfaces … and bulk download\", \"in their most up-to-date version\" (Annex, 1.2). Member States report on their
-  implementation two years after entry into force and every two years after, on request (Article 5).
-- Bodies that must earn their costs could be exempted from \"free of charge\" for \"no more than two years following the
-  entry into force\" of the implementing act (Directive 2019/1024, Article 14(5)) -- that is, until February 2025.
+And the answer comes on conditions. Google\'s rules for its geocoder, for example, allow the coordinates it returns to be
+kept for up to 30 days, after which they have to be deleted \[1\]. A municipality that asks such a service where its own
+houses stand may not write down the answer for good.
 
-So, on paper, the addresses and building footprints of every Member State are open data today. Three-dimensional
-building models are not part of the list.
+That is the odd part. #strong[The best answer already exists, and the public has paid for it.] Houses do not number themselves.
+An authority assigns each number, surveys the building and keeps a register. Nobody knows better where number 7 is.
+Europe has even decided by law that these registers are to be open to everyone. Yet hardly anyone who builds an application
+can use them, because each country, and often each region, hands them out in its own way.
 
-=== The practice (December 2026)
-<the-practice-december-2026>
-We looked for each country\'s official addresses with a point per address and tried to fetch them as a developer
-would: without an account, without accepting terms by hand, with a plain HTTP client.
+So three things go unused at once: the best data, the law that opened it, and the chance to look up an address without
+telling a stranger.
+
+== 2. How it came to this
+<2-how-it-came-to-this>
+House numbers were never made for visitors. The historian Anton Tantner has shown that they came up in the eighteenth
+century so that the state could reach into the house: to recruit and to billet soldiers, to levy taxes, to police.
+Finding one\'s way was rarely given as a reason. In the Habsburg lands a decree of 8 March 1770 had numbers painted above
+the doors, in the order in which the commission walked by, as part of a census that prepared a new way of
+recruiting \[2\].
+
+From this instrument of control grew something everybody needs. But it stayed what it was at the beginning: a matter of
+authorities, each with its own register.
+
+#strong[Denmark] showed early what lies in it. There, about 270 municipalities each set their own terms and prices for
+address data; the post and the emergency services kept rival collections, and private ones sprang up beside them. From
+2003 an agreement made the data free of charge, fully in effect from 2005. A study for the Danish authority put the
+direct benefit for the years 2005 to 2009 at 62 million euros, against costs of 2 million \[3\].
+
+#strong[Volunteers] did not wait for their governments. OpenStreetMap collects addresses by hand, all over the world, and
+OpenAddresses keeps a list of official sources with a description of how to read each one \[4\].
+
+#strong[The European Union] went by way of the law, in three steps. INSPIRE, a directive of 2007, named addresses, cadastral
+parcels and buildings among the themes for which the Member States are to offer common services \[5\]. The Open Data
+Directive of 2019 let the Commission name datasets of high value that must be free of charge, machine-readable and
+available through interfaces and, where relevant, as a bulk download \[6\]. And the implementing regulation of 2023 did
+name them: addresses with their house number, street, postcode and coordinates, and buildings with their footprint, number
+of floors and use, under the licence CC BY 4.0 or a freer one, \"in their most up-to-date version\" \[7\]. It has
+applied since 9 June 2024.
+
+On paper, then, every house number of the Union is open data. We went to see.
+
+== 3. What there is today
+<3-what-there-is-today>
+=== Where Europe stands
+<where-europe-stands>
+In December 2026 we looked for the official addresses of every country from Portugal to Ukraine and tried to fetch them as
+a developer would: without an account, without accepting terms by hand, with a plain program \[8\].
 
 #figure(
   align(center)[#table(
@@ -66,162 +79,188 @@ would: without an account, without accepting terms by hand, with a plain HTTP cl
     align: (auto,auto,),
     table.header([What we found], [Countries],),
     table.hline(),
-    [One open file (or a few) for the whole country, fetched in minutes], [Austria, Belgium, Croatia, Czechia, France, Latvia, Luxembourg, the Netherlands, Poland, Slovakia, Switzerland and Liechtenstein, Norway],
-    [Open, but through a paged web service rather than a file], [Finland (3,879,424 addresses in 40 pages), Iceland, the Faroe Islands],
-    [Open, but coordinates only where municipalities entered them], [Italy (18.4 of 27.5 million access points, 67 %, as of March 2026)],
-    [Free, but behind an account, an application or terms accepted in an application], [Denmark, Sweden, Slovenia, Estonia (JavaScript application or SFTP restricted abroad)],
-    [Published under a licence of its own that forbids passing the data on], [Spain\'s cadastre (a CC BY 4.0 alternative, CartoCiudad, has no direct download link we could find)],
-    [Licence unclear], [Lithuania, Serbia (portal not readable by a client), Poland (its terms say \"free for any use\", the licence is not named)],
+    [One open file, or a few, for the whole country, fetched in minutes], [Austria, Belgium, Croatia, Czechia, France, Latvia, Luxembourg, the Netherlands, Poland, Slovakia, Switzerland and Liechtenstein, Norway],
+    [Open, but through a service that hands the data out page by page or on request], [Finland, Iceland, the Faroe Islands],
+    [Open, but with coordinates only where the municipality entered them], [Italy (18.4 of 27.5 million, 67 %, March 2026)],
+    [Free, but behind an account, an application or terms to be accepted], [Denmark, Sweden, Slovenia, Estonia (web application, or a server restricted abroad)],
+    [Under a licence of its own that forbids passing the raw data on], [Spain\'s cadastre (beside it there is CartoCiudad under CC BY 4.0)],
+    [File or register found, licence unclear], [Lithuania, Serbia],
+    [Feed under maintenance when we looked], [Portugal],
     [No open national dataset found], [Hungary, Romania, Bulgaria, Greece, Cyprus, Malta; outside the Union Albania, Bosnia and Herzegovina, Montenegro, North Macedonia, Kosovo, Moldova],
-    [Sold], [Ireland, Northern Ireland; Great Britain\'s full addresses (its open product has points without address text)],
+    [Only in part], [Ukraine (single communities)],
+    [Sold], [Ireland, Northern Ireland; Great Britain\'s full addresses (its open product has points without the text of the address)],
   )]
   , kind: table
   )
 
-Germany shows both sides within one country. Fifteen of its sixteen states publish house coordinates openly, each in
-its own variant of the national format and each on its own portal; Bayern sells them. The nationwide product of
-all states is not open data. One state switched its downloads off for almost four weeks (20 November to 14 December
-2026) for security reasons; another needs a free account, a third prepares each download as a job.
+Germany shows the whole of Europe within one country. Fifteen of its sixteen states publish house coordinates
+openly, each in its own variant of a national format and on its own portal; Bavaria sells them. The product that covers all
+states is not open data. One state switched its downloads off for almost four weeks at the end of 2026.
 
-Seen from a developer, the obstacles are rarely the law -- they are:
+\"Not found\" means that we did not find it, not that it does not exist. But if someone who searches for days does not
+find it, neither will a small company in an afternoon.
 
-+ #strong[Access:] accounts, applications, CAPTCHAs, JavaScript download clients without a file list.
-+ #strong[Format:] a different file layout, field set and coordinate system per country, often per region.
-+ #strong[Licence:] a text per country, sometimes only in a PDF, sometimes contradicting the metadata.
-+ #strong[Stability:] download addresses that change with every release, no checksums, no notice of changes.
-+ #strong[Coverage:] postcodes missing (most German states, Italy), coordinates missing (Italy), a point on the
-  parcel rather than at the door (Luxembourg).
+Seen from there, the obstacle is rarely the law. There are five others:
 
-Where it works, it works very well: Austria (one CSV twice a year), Switzerland (a daily file, entrance
-coordinates, a STAC catalogue), France (a daily national file with the kind of each position) and Norway (a weekly
-national CSV) show that one file per country, at a stable address, is enough.
++ #strong[Access:] accounts, applications, riddles against robots, download pages that no program can read.
++ #strong[Format:] other files, other fields, other coordinate systems in every country, often in every region.
++ #strong[Licence:] a text of its own per country, sometimes only in a PDF, sometimes at odds with the catalogue.
++ #strong[Stability:] addresses for downloading that change with every release, no checksums, no notice of a change.
++ #strong[Coverage:] postcodes missing, coordinates missing, a point on the plot instead of at the door.
 
-== 3. Why it matters
-<3-why-it-matters>
-- #strong[Precision:] official house coordinates stand at the building or its entrance, by law and maintained by the
-  authority that assigns addresses. OpenStreetMap is remarkable, but where both exist in Germany it held between 70.5 % and
-  96 % of a state\'s addresses (birdokulo\'s measurement, December 2026).
-- #strong[Public services:] emergency dispatch, statistics, planning, health and schools need the same addresses across
-  borders -- most of all along them.
-- #strong[Sovereignty:] where the official data is hard to use, Europe\'s applications geocode with services from outside
-  the Union. #strong[OPEN:] figures on how much.
-- #strong[Innovation:] the Open Data Directive names small companies as the main beneficiaries. A small company cannot
-  write and maintain forty converters.
+And where it works, it works very well. Austria offers one file twice a year, Switzerland one a day with the entrance of
+every house, France one a day that says of each point what it stands for, Norway one a week. Nothing more is needed: #strong[one
+file per country, at an address that stays.] These countries have already proved the idea of this paper.
 
-== 4. The vision
-<4-the-vision>
+=== Who fills the gap
+<who-fills-the-gap>
+#strong[OpenStreetMap] is one of the great works of the commons, and in many places the only free map there is. Two good
+geocoders stand on it. #emph[Nominatim] searches it by name and address and can be installed on a server of one\'s own \[9\]; its
+public service, run on donated servers, asks for at most one request a second and forbids suggestions while
+typing \[10\]. #emph[Photon] offers just that, in several languages and forgiving of typing errors; for the whole planet it
+recommends 64 GB of memory \[11\]. What neither can do is find a house that no volunteer has entered. Where we could
+compare in Germany, OpenStreetMap had between 70.5 % and 96 % of a state\'s official addresses \[12\].
+
+#strong[OpenAddresses] goes to the official sources and has been doing for years, worldwide, what this paper asks for. It
+collects what is published, but cannot change how it is published: every source keeps its own licence, and each needs
+its own description of the fields \[4\]. #strong[Overture Maps] builds on it and on others: more than 475 million addresses
+in 41 countries, with mixed licences, still marked as an alpha version; Germany is covered only in part \[13\].
+
+#strong[The mapping agencies] themselves have shown that they can work together. Their association EuroGeographics published
+harmonised maps of Europe under one licence, with money from the Union, and in a prototype even parcels,
+buildings and addresses of a few countries \[14\].
+
+#strong[The commercial services] are convenient, fast and often excellent. Their price is not only money: the question goes to
+them, and the answer comes on their terms.
+
+What is missing is the piece between the registers and the people: official data that arrives in one form, and a tool that
+anybody can run themselves to make something of it.
+
+== 4. The idea
+<4-the-idea>
+#strong[Whoever wants to find an address should not have to ask anyone.] Neither a company for permission, nor an authority for
+a file, nor a programmer for the forty-first converter.
+
+That takes two halves, and birdokulo is meant to join them.
+
+The first half is #strong[a common form for the data];. Not a new standard that replaces the old: INSPIRE\'s specifications are
+complete, and complex accordingly. Nor a central database in Brussels. We propose one more output of what each country has
+already: a small, plain file with the few fields the regulation asks for, at an address that does not change, with its date,
+its licence and its checksum beside it. Each country keeps its register, its systems and its responsibility. Europe then is
+a list of files, not a project.
+
+The second half is #strong[a tool that proves it];: a free geocoder with a map of its own, which reads the official data and
+OpenStreetMap and runs wherever its users want it. Six principles guide it:
+
+- #strong[The question stays in the house.] Who looks up an address on their own server tells nobody.
+- #strong[Addresses are not just text.] `7–9` is a block, `72 & 74` a list, \"Str.\" a street. Whoever knows that finds more than a
+  search for letters does.
+- #strong[Honest answers.] Every result says how good it is: this very door, somewhere in between, or only the street. A guess is
+  never passed off as a find.
+- #strong[Sources stay visible.] The register and the volunteers\' map remain layers of their own, each with its origin and its
+  licence. They complement each other; neither is swallowed by the other.
+- #strong[Small enough for everyone.] A town hall or a club should be able to run it without a data centre.
+- #strong[What helps us helps others.] What is learned in reading a country\'s data -- its format, its gaps, its mistakes -- goes back
+  to those who publish it and to those who want to use it.
+
+== 5. The vision
+<5-the-vision>
 Every official address, street and building in Europe is
 
-+ #strong[free] -- CC0 or CC BY 4.0 with one short attribution line, stated in the data itself, fetchable without an
-  account;
-+ #strong[uniform] -- delivered in one simple common profile beside whatever each country publishes today;
-+ #strong[reachable the same way] -- one small protocol: a catalogue that lists the files, their dates and checksums, at
-  addresses that do not change;
-+ #strong[easy to build on] -- loaded by free tools in one step: \"Europe\" becomes a list of URLs, not a project.
++ #strong[free] -- under a licence that everybody knows, stated in the data itself, fetched without an account;
++ #strong[uniform] -- in one simple form, beside whatever a country publishes for its own purposes;
++ #strong[reachable the same way] -- a small catalogue names the files, their dates and their checksums, at addresses that stay;
++ #strong[easy to build on] -- \"Europe\" is one step in a program, not a year of work.
 
-Nothing is centralised. Each country keeps its registers, its systems, its update cycle and its responsibility; the
-common profile is one more output of what it already publishes, and anybody can mirror, combine and serve it. A
-European portal, if there is one, is a list of national catalogues, not a copy of the data.
+What becomes of that?
 
-== 5. A delivery profile
-<5-a-delivery-profile>
-INSPIRE\'s data specifications are complete and complex: GML application schemas that few application developers
-read. The profile proposed here is the opposite -- deliberately small, a common denominator that every national
-dataset can be turned into automatically. It does not replace INSPIRE; it is a simple view of the same data, and it
-implements the high-value dataset arrangements as they stand.
+An ambulance control centre near a border finds the house on the other side as surely as the one on this side. Today it
+is most of all along the borders that the registers end.
 
-#strong[Files.] One file per country (or per region where a country is organised so), as GeoParquet or as CSV with a fixed
-header, UTF-8, coordinates in ETRS89 longitude and latitude (EPSG:4258) beside the national projection where useful.
-#strong[OPEN:] GeoParquet or CSV first, and whether both.
+A care service plans its rounds on a computer in its own office. No one outside learns who is being cared for.
 
-#strong[Addresses] -- the key attributes of Regulation 2023/138, nothing more mandatory:
+A small company in Riga or Porto has an idea that needs addresses and starts the same afternoon, with the same data as
+the largest in the world. The Open Data Directive was made for companies like this one.
 
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([Field], [Content],),
-    table.hline(),
-    [`id`], [the national persistent identifier],
-    [`lon`, `lat`], [the address point],
-    [`position`], [what the point is: `entrance`, `building`, `parcel`, `postal`, `interpolated`],
-    [`number`, `addition`], [the house number split as the register keeps it (`7`, `a`; ranges such as `7-9` kept)],
-    [`street`], [the thoroughfare name; further languages in `street:<lang>`],
-    [`postcode`], [where the register has it],
-    [`place`, `municipality`, `municipality_code`], [the administrative units, with the national code],
-    [`updated`], [date of the last change of the record],
-  )]
-  , kind: table
-  )
+A municipality notices that a new street is missing on the maps, because its register and the volunteers\' map are laid side
+by side every night. The volunteers get a hint, the authority another one, and both get better.
 
-#strong[Buildings] -- a footprint, the number of floors and the use, as the regulation asks, plus a link to a 3D model
-where one exists (CityGML or CityJSON, by tile).
+A village that wants its own map, with footpaths, benches and defibrillators, puts it on top of official houses and streets
+and shows it on its own page, drawn on its visitors\' devices, without a third party watching.
 
-#strong[Streets] -- the axis of each named street with its identifier, where a register keeps it (#strong[OPEN:] which
-countries do).
+And once a year anyone can read how open Europe\'s addresses really are: country by country, tried out rather than asked for,
+with praise where it works.
 
-#strong[Catalogue.] One JSON document per publisher at a stable URL: for every file its URL, size, SHA-256, date of the
-data, licence (an SPDX identifier) and attribution text, and the date of the next planned update. STAC, which
-Switzerland already uses, or an INSPIRE ATOM feed can carry the same; the profile names the fields, not the
-container. #strong[OPEN:] which of the two to recommend.
+It need not begin everywhere at once. If a few countries go ahead, those that already offer a good file today, the
+others can see what it brings. #strong[That is the aim: that the registers the public has paid for serve the public -- and that
+finding a place gives nobody away.]
 
-#strong[Rules of delivery.] No account, no CAPTCHA, no JavaScript needed to find a file; the same URL for \"the latest\"
-and dated URLs for each release; ranges (HTTP range requests) and checksums, so mirrors and incremental updates work;
-changes announced in the catalogue.
+What we do not want is just as clear: no European central database, no take-over of national systems, no replacement for
+INSPIRE or for OpenStreetMap.
 
-== 6. Proof that it works: birdokulo
-<6-proof-that-it-works-birdokulo>
-birdokulo is a free geocoder (AGPL-3.0) with its own map engine (MIT), written in Rust, published by falkOSS. It reads
-the official house coordinates of the German states -- one national format in many variants, plus Shapefile, GML and
-web services -- together with OpenStreetMap, and answers from one file on one server:
+== 6. Why free and open
+<6-why-free-and-open>
+Data that belongs to all needs a tool that belongs to all. If the only good way to open a public register led through one
+vendor\'s program, the register would be public in name only.
 
-- Germany from 14 official sources and OpenStreetMap: 22,297,864 addresses in 1,225,679 streets, built in 12 minutes,
-  an index of 981 MB, a median answer of 5.7 ms (2026-12-11, one machine; spec § 8).
-- Its map engine draws vector tiles on the client\'s GPU (native, Flutter, browser) from the same open data -- Germany
-  with its nine neighbours as context, 3D buildings from the states\' LoD2 models.
-- It already writes a common intermediate format from every national source it reads -- the profile of Section 5 is
-  that format, written down for others.
+There is also a plainer reason. \"We do not store your searches\" is a promise one has to believe of a service. With a
+program that runs in one\'s own house and whose source anyone can read, there is nothing to believe.
 
-What birdokulo offers towards the vision, as free software:
+birdokulo is therefore free software, published by falkOSS: the geocoder under AGPL-3.0-or-later, so that improvements stay
+free even when somebody offers it as a service; the map and the building blocks for apps under MIT, so that anyone can build them into
+their own programs. One edition, everything included, no telemetry. The common form for the data is meant for everyone, with or
+without birdokulo, and this paper is under CC BY 4.0: agencies, ministries and competitors are welcome to copy from it.
 
-+ #strong[Converters] from each national format to the common profile -- the source modules it needs anyway.
-+ #strong[A check] of a published dataset as a developer meets it: reachable without an account, bulk download, licence
-  stated, checksums, number of addresses with coordinates, distance to OpenStreetMap -- the survey of Section 2 as a
-  tool, for publishers to run on their own data.
-+ #strong[A European demonstration] built from the open national files only, with figures per country, published once
-  the licences of the combination are clear.
-+ #strong[Feedback to the publishers:] addresses where the official data and OpenStreetMap disagree by far, collected
-  and reported back.
+== 7. The name
+<7-the-name>
+```
+birdo  (Esperanto: bird)
+okulo  (Esperanto: eye)
+birdokulo – a bird's eye
+```
 
-== 7. The way there
-<7-the-way-there>
-+ #strong[Show it:] the profile, the converters for the countries that publish openly today and the check, as free
-  software; a yearly report \"How open are Europe\'s addresses?\".
-+ #strong[Talk to those who decide:] the national mapping and cadastral agencies and their association EuroGeographics;
-  the Commission, which receives the Member States\' reports on the high-value datasets, and the Joint Research
-  Centre, which maintains INSPIRE (#strong[OPEN:] the right units and contacts); in Germany the AdV and the BKG.
-+ #strong[Start with willing countries] -- those that already publish one open file (Austria, Czechia, France, the
-  Netherlands, Switzerland) -- and extend in rings: German-speaking countries, Germany\'s neighbours, the Union,
-  the rest of Europe.
-+ #strong[Fund it as public-interest infrastructure,] not as a contract per authority. #strong[OPEN:] which programmes fit
-  (for example NLnet / NGI Zero, the Sovereign Tech Agency) and their current calls.
-
-What falkOSS does not propose: to run a central European database, to take over national systems, or to replace
-INSPIRE.
-
-== 8. Licences and governance
-<8-licences-and-governance>
-The paper is published under CC BY 4.0. birdokulo is free software (AGPL-3.0-or-later; the map engine and the SDKs
-MIT), published by falkOSS -- everything included, no telemetry. The profile of Section 5 is meant to be free for
-anyone to implement; where it should be maintained once others use it is #strong[OPEN];.
+#emph[birdokulo] is Esperanto: #emph[birdo] (bird) and #emph[okulo] (eye) \[15\] -- a bird\'s eye, the view from above that sees every street
+and every house. Say #emph[bir-do-KU-lo];. On the command line it is `birdokulo`, with `birdo` -- Esperanto for bird -- as a short
+alias.
 
 == Sources
 <sources>
-- Directive 2007/2/EC (INSPIRE). #link("https://eur-lex.europa.eu/eli/dir/2007/2/oj") (not re-read for this draft).
-- Directive (EU) 2019/1024 on open data and the re-use of public sector information, Article 14 and recitals.
-  #link("https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L1024") (read 2026-12-14).
-- Commission Implementing Regulation (EU) 2023/138, OJ L 19, 20.1.2023, p. 43; Articles 3--5, 7 and Annex 1.
-  #link("https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0138") (read 2026-12-14).
-- birdokulo, \"Official addresses in Europe\" and the German sources, with every publisher\'s page:
-  #link("https://birdokulo.dev/sources.html") (survey of 2026-12-14).
-- birdokulo specification § 8 (measurements): #link("https://birdokulo.dev/spec.html");.
+Web pages retrieved on 2026-12-30 unless noted otherwise.
+
+\[1\] Google, #emph[Policies and attributions for the Geocoding API];.
+#link("https://developers.google.com/maps/documentation/geocoding/policies")
+
+\[2\] Anton Tantner, #emph[Addressing the Houses: The Introduction of House Numbering in Europe];, Histoire & mesure XXIV-2, 2009.
+#link("https://journals.openedition.org/histoiremesure/3942?lang=en")
+
+\[3\] #emph[Denmark\'s Open Address Data Set];, Open Data\'s Impact (GovLab), with the figures of the Danish study of 2010.
+#link("https://odimpact.org/case-denmarks-open-address-data-set.html")
+
+\[4\] OpenAddresses, README and contributing guide. #link("https://github.com/openaddresses/openaddresses")
+
+\[5\] Directive 2007/2/EC (INSPIRE), recital 3, Annex I (addresses, cadastral parcels) and Annex III (buildings).
+#link("https://www.legislation.gov.uk/eudr/2007/2/contents")
+
+\[6\] Directive (EU) 2019/1024 on open data and the re-use of public sector information, Article 14 and recitals.
+#link("https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L1024") (retrieved 2026-12-14)
+
+\[7\] Commission Implementing Regulation (EU) 2023/138, OJ L 19, 20.1.2023, p. 43; Annex, section 1.
+#link("https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R0138")
+
+\[8\] birdokulo, #emph[Official addresses in Europe] and the sources of the German states, with every publisher\'s address; survey of
+2026-12-14. #link("https://birdokulo.dev/sources.html")
+
+\[9\] Nominatim, documentation. #link("https://nominatim.org/release-docs/latest/")
+
+\[10\] OpenStreetMap Foundation, #emph[Nominatim Usage Policy];. #link("https://operations.osmfoundation.org/policies/nominatim/")
+
+\[11\] Photon, README. #link("https://github.com/komoot/photon")
+
+\[12\] birdokulo, #emph[Getting the data];, comparison of December 2026. #link("https://birdokulo.dev/data.html")
+
+\[13\] Overture Maps Foundation, documentation, #emph[Addresses];. #link("https://docs.overturemaps.org/guides/addresses/")
+
+\[14\] EuroGeographics, #emph[Open Maps for Europe];. #link("https://eurogeographics.org/open-maps-for-europe/")
+
+\[15\] Reta Vortaro, articles #emph[bird/o] and #emph[okul/o];. #link("https://www.reta-vortaro.de/revo/art/bird.html");,
+#link("https://www.reta-vortaro.de/revo/art/okul.html")
