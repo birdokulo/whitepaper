@@ -156,6 +156,15 @@ OpenStreetMap and runs wherever its users want it. Six principles guide it:
 - **What helps us helps others.** What is learned in reading a country's data – its format, its gaps, its mistakes – goes back
   to those who publish it and to those who want to use it.
 
+### The map belongs to it
+
+An address is found when somebody can see where it is. But a map tells on people just as a search does: whoever loads
+it piece by piece from a stranger's server shows that server which street they are looking at. So the map has to come
+from the same house as the answer.
+
+birdokulo therefore prepares its map itself, from OpenStreetMap and from the official models of buildings and terrain,
+and the user's own device draws it. The search and the map can be used together or each on its own.
+
 ## 5. The vision
 
 Every official address, street and building in Europe is
