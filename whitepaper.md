@@ -214,10 +214,16 @@ vendor's program, the register would be public in name only.
 There is also a plainer reason. "We do not store your searches" is a promise one has to believe of a service. With a
 program that runs in one's own house and whose source anyone can read, there is nothing to believe.
 
-birdokulo is therefore free software, published by falkOSS: the geocoder under AGPL-3.0-or-later, so that improvements stay
-free even when somebody offers it as a service; the map and the building blocks for apps under MIT, so that anyone can build them into
-their own programs. One edition, everything included, no telemetry. The common form for the data is meant for everyone, with or
-without birdokulo, and this paper is under CC BY 4.0: agencies, ministries and competitors are welcome to copy from it.
+And there is the bad day. When the line to the outside is down, a service on the internet finds nothing. A geocoder in
+the control centre's own rooms still knows every street.
+
+birdokulo is therefore free software. It is published by [falkOSS](https://falkoss.org), which is being founded to
+work for the common good and measures itself against its [manifesto](https://github.com/falkoss/manifesto). The
+geocoder and the program that prepares the map are under AGPL-3.0-or-later, so that improvements stay free even when
+somebody offers them as a service; what draws the map in an app, and the building blocks for apps, are under MIT, so
+that anyone can build them into their own programs. One edition, everything included, no telemetry. The common form
+for the data is meant for everyone, with or without birdokulo, and this paper is under CC BY 4.0: agencies, ministries
+and competitors are welcome to copy from it.
 
 ## 7. The name
 
